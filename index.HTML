@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>welcome to the invitation of huzaifa invite</title>
+
+<style>
+    body {
+        font-family: Algerian, Arial, sans-serif;
+        text-align: center;
+        background: white;
+        color: black;
+        overflow: hidden;
+        margin: 0;
+    }
+
+    h1 {
+        margin-top: 120px;
+        font-size: 36px;
+    }
+
+    .options {
+        margin-top: 40px;
+    }
+
+    .yes-link {
+        text-decoration: none;
+        background: deeppink;
+        color: white;
+        padding: 12px 28px;
+        border-radius: 10px;
+        font-size: 20px;
+        margin-right: 30px;
+        cursor: pointer;
+    }
+
+    .no-btn {
+        background: red;
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        font-size: 20px;
+        position: absolute;
+        cursor: pointer;
+    }
+
+    /* Celebration page */
+    #celebration {
+        display: none;
+        background: black;
+        color: white;
+        height: 100vh;
+        width: 100vw;
+    }
+
+    .center {
+        position: relative;
+        top: 40%;
+        transform: translateY(-40%);
+    }
+
+    .emoji {
+        font-size: 50px;
+        margin-top: 20px;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 24px;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-110vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+<div id="question">
+    <div class="options">
+        <a href="#yes" class="yes-link" onclick="yesClicked()">YES</a>
+        <button class="no-btn" id="noBtn">NO</button>
+    </div>
+
+    <h1>DO YOU LOVE HUZAIFA</h1>
+</div>
+
+<!-- SECOND PAGE -->
+<div id="celebration">
+    <div class="center">
+        <h1>HURRAY YOU LOVED HUZAIFA THANKS I ALSO</h1>
+        <div class="emoji">🎈🎉🎊🎈🎉</div>
+    </div>
+</div>
+
+<script>
+    /* NO button runs away */
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.top = "200px";
+    noBtn.style.left = "55%";
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    /* YES click */
+    function yesClicked() {
+        playSound();
+        document.getElementById("question").style.display = "none";
+        document.getElementById("celebration").style.display = "block";
+        startHearts();
+    }
+
+    /* Sound using Web Audio API */
+    function playSound() {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "triangle";
+        osc.frequency.value = 600;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => osc.stop(), 200);
+    }
+
+    /* Floating hearts */
+    function startHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
